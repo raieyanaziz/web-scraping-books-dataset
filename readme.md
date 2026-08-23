@@ -1,135 +1,338 @@
-# Web Scraping & Exploratory Data Analysis
+📚 Web Scraping & Books Dataset Analysis
 
-A Python project that scrapes book data from **Books to Scrape**, cleans the collected dataset, and performs Exploratory Data Analysis (EDA) using Pandas, Matplotlib, and Seaborn.
+An end-to-end data analytics project covering web scraping, exploratory data analysis (EDA), data visualization, and interactive dashboard development using Python and Tableau Public.
 
-## 📌 Project Overview
+The project scrapes book information from a public website, creates a custom dataset, analyzes the data, and communicates the findings through visualizations and an interactive Tableau dashboard.
 
-This project demonstrates an end-to-end data collection and analysis workflow:
+🎯 Project Objectives
 
-**Web Scraping → Data Cleaning → Dataset Creation → Exploratory Data Analysis → Visualization**
+Extract structured data from public web pages using Python.
 
-The scraper collects book information from multiple pages and visits individual book pages to gather additional details.
+Create a custom dataset for analysis.
 
-## 🛠️ Technologies Used
+Explore the dataset and identify trends and patterns.
 
-* Python
-* Requests
-* BeautifulSoup
-* Pandas
-* Matplotlib
-* Seaborn
+Check data quality, missing values, and duplicates.
 
-## 📊 Data Collected
+Create meaningful visualizations using Python.
 
-The final dataset contains:
+Build an interactive Tableau dashboard.
 
-* Book Title
-* Price
-* Availability
-* Rating
-* Category
-* Product URL
+Communicate findings through data storytelling.
 
-The dataset contains **100 books** collected across multiple pages.
+🕷️ Task 1 — Web Scraping
 
-## 🕷️ Web Scraping
+The dataset was collected using Python, Requests, and BeautifulSoup.
 
-The scraper:
+The scraper navigates through multiple pages and extracts information about books.
 
-1. Sends HTTP requests to the website.
-2. Parses HTML using BeautifulSoup.
-3. Navigates through multiple pages.
-4. Extracts book details from each listing.
-5. Visits individual book pages to retrieve categories.
-6. Cleans price and rating values.
-7. Saves the final dataset as `books_dataset.csv`.
+Data Collected
 
-## 📈 Exploratory Data Analysis
+Book Title
 
-The EDA explores:
+Price
 
-* Dataset structure and data types
-* Missing values
-* Duplicate records
-* Descriptive statistics
-* Book price distribution
-* Rating distribution
-* Number of books by category
-* Average price by category
-* Relationship between price and rating
-* Potential price outliers
+Availability
 
-### Visualizations
+Rating
 
-The project generates:
+Category
 
-* Price distribution
-* Rating distribution
-* Books by category
-* Average price by category
-* Price vs. rating
+Product URL
 
-All charts are saved in the `plots/` directory.
+The final dataset is stored in:
 
-## 📁 Project Structure
+books_dataset.csv
 
-```text
+Technologies
+
+Python
+
+Requests
+
+BeautifulSoup
+
+Pandas
+
+Script
+
+scraper.py
+
+🔍 Task 2 — Exploratory Data Analysis
+
+The scraped dataset was explored using Pandas to understand its structure, quality, and statistical characteristics.
+
+Analysis Performed
+
+Dataset dimensions and structure
+
+Column names and data types
+
+Missing-value analysis
+
+Duplicate-value analysis
+
+Descriptive statistics
+
+Price analysis
+
+Rating distribution
+
+Category distribution
+
+Price vs. rating relationship
+
+Data-quality checks
+
+Script
+
+eda.py
+
+📊 Task 3 — Data Visualization
+
+The project uses Matplotlib and Seaborn to transform the analyzed data into visual insights.
+
+Visualizations Created
+
+Price Distribution — Shows how book prices are distributed.
+
+Rating Distribution — Shows the frequency of different ratings.
+
+Top 10 Categories — Highlights the categories with the most books.
+
+Average Price by Category — Compares average prices across categories.
+
+Price vs Rating — Shows the relationship between book prices and ratings.
+
+Top 10 Most Expensive Books — Highlights the most expensive books.
+
+All Python-generated charts are stored in:
+
+plots/
+
+Script
+
+visualization.py
+
+📈 Tableau Dashboard
+
+An interactive dashboard was created using Tableau Public to provide a dynamic view of the dataset.
+
+Dashboard Includes
+
+Books by category
+
+Average price by category
+
+Rating distribution
+
+Price vs. rating analysis
+
+Top 10 most expensive books
+
+Interactive filters
+
+Key data insights
+
+🔗 View the Dashboard
+
+Open Interactive Tableau Dashboard
+
+💡 Key Findings
+
+The analysis was performed on a dataset containing 100 books.
+
+Metric
+
+Result
+
+Number of books
+
+100
+
+Average price
+
+£34.56
+
+Average rating
+
+2.93 / 5
+
+Most common category
+
+Sequential Art
+
+Books in most common category
+
+14
+
+Cheapest book
+
+Patience — £10.16
+
+Most expensive book
+
+The Death of Humanity: and the Case for Life — £58.11
+
+Price–rating correlation
+
+-0.122
+
+Category Distribution
+
+The most represented categories were:
+
+Sequential Art — 14 books
+
+Nonfiction — 12 books
+
+Default — 9 books
+
+Poetry — 7 books
+
+Fiction — 5 books
+
+Price vs Rating
+
+The correlation between price and rating is -0.122, indicating a very weak negative relationship.
+
+This suggests that, within this sample, a higher book rating does not necessarily correspond to a higher price.
+
+Average price also decreased from approximately £35.52 for 1-star books to £30.01 for 5-star books.
+
+📖 Data Storytelling
+
+The visualizations turn the scraped data into a clearer story about book pricing, ratings, and category distribution.
+
+The analysis suggests that rating is not a strong predictor of book price in this sample. Category-level differences and the distribution of books across categories provide additional context when comparing the dataset.
+
+The Tableau dashboard makes these patterns easier to explore interactively.
+
+Note: These findings describe the analyzed sample of 100 books and should not be generalized to the entire publishing industry.
+
+🛠️ Technologies Used
+
+Technology
+
+Purpose
+
+Python
+
+Data collection and analysis
+
+Requests
+
+HTTP requests
+
+BeautifulSoup
+
+HTML parsing and web scraping
+
+Pandas
+
+Data cleaning and EDA
+
+Matplotlib
+
+Data visualization
+
+Seaborn
+
+Statistical visualization
+
+Tableau Public
+
+Interactive dashboard
+
+Git & GitHub
+
+Version control and project hosting
+
+📁 Project Structure
+
 web-scraping-books-dataset/
 │
 ├── scraper.py
 ├── eda.py
+├── visualization.py
 ├── books_dataset.csv
 ├── README.md
 │
 └── plots/
     ├── price_distribution.png
     ├── rating_distribution.png
-    ├── books_by_category.png
-    ├── average_price_by_category.png
-    └── price_vs_rating.png
-```
+    ├── top_categories.png
+    ├── average_price_category.png
+    ├── price_vs_rating.png
+    └── most_expensive_books.png
 
-## 🚀 How to Run
+🚀 How to Run
 
-Install the required libraries:
+1. Clone the repository
 
-```bash
+git clone https://github.com/raieyanaziz/web-scraping-books-dataset.git
+cd web-scraping-books-dataset
+
+2. Install dependencies
+
 pip install requests beautifulsoup4 pandas matplotlib seaborn
-```
 
-### Run the scraper
+3. Run the scraper
 
-```bash
 python scraper.py
-```
 
-This creates:
+This generates:
 
-```text
 books_dataset.csv
-```
 
-### Run the EDA
+4. Run the EDA
 
-```bash
 python eda.py
-```
 
-The analysis results are displayed in the terminal and the visualizations are saved inside the `plots/` folder.
+5. Generate visualizations
 
-## 🎯 Project Purpose
+python visualization.py
 
-This project was created to practice:
+The charts will be saved in:
 
-* Web scraping
-* HTML parsing
-* Web navigation
-* Data cleaning
-* Pandas
-* Exploratory Data Analysis
-* Data visualization
-* Dataset creation
+plots/
 
-## 📚 Data Source
+🔄 Project Workflow
 
-The project uses [Books to Scrape](https://books.toscrape.com/), a website designed for practicing web scraping.
+Public Website
+      ↓
+Web Scraping
+      ↓
+Custom Dataset
+      ↓
+Exploratory Data Analysis
+      ↓
+Statistical Analysis
+      ↓
+Matplotlib + Seaborn
+      ↓
+Tableau Dashboard
+      ↓
+Data Storytelling
+
+📌 Project Outcome
+
+This project demonstrates an end-to-end data analytics workflow and practical experience with:
+
+Web scraping
+
+Data collection
+
+Data cleaning
+
+Exploratory data analysis
+
+Statistical analysis
+
+Data visualization
+
+Tableau dashboard development
+
+Data storytelling
+
+Git and GitHub
