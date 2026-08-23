@@ -32,7 +32,7 @@ for page in range(1, 6):
         product_url = urljoin(url, link)
 
         # Visit individual book page
-        book_response = requests.get(product_url)
+        book_response = requests.get(product_url, timeout=10)
 
         book_soup = BeautifulSoup(
             book_response.text,
@@ -59,7 +59,12 @@ df = pd.DataFrame(data)
 
 
 # Clean price
-df["Price"] = df["Price"].str.replace("£", "").astype(float)
+df["Price"] = (
+    df["Price"]
+    .str.replace("£", "", regex=False)
+    .str.replace("Â", "", regex=False)
+    .astype(float)
+)
 
 
 # Clean rating
@@ -79,6 +84,6 @@ print(df.head())
 
 
 # Save dataset
-df.to_csv("books_dataset.csv", index=False)
+df.to_csv("books_dataset.csv", index=False, encoding="utf-8")
 
 print("Total books scraped:", len(df))

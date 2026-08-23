@@ -1,12 +1,14 @@
-# Web Scraping & Custom Dataset
+# Web Scraping & Exploratory Data Analysis
 
-A beginner-friendly web scraping project built with Python, BeautifulSoup, Requests, and Pandas.
+A Python project that scrapes book data from **Books to Scrape**, cleans the collected dataset, and performs Exploratory Data Analysis (EDA) using Pandas, Matplotlib, and Seaborn.
 
 ## 📌 Project Overview
 
-This project extracts book information from [Books to Scrape](https://books.toscrape.com/) and converts the collected data into a structured CSV dataset.
+This project demonstrates an end-to-end data collection and analysis workflow:
 
-The scraper navigates through multiple pages and visits individual book pages to collect additional information.
+**Web Scraping → Data Cleaning → Dataset Creation → Exploratory Data Analysis → Visualization**
+
+The scraper collects book information from multiple pages and visits individual book pages to gather additional details.
 
 ## 🛠️ Technologies Used
 
@@ -14,10 +16,12 @@ The scraper navigates through multiple pages and visits individual book pages to
 * Requests
 * BeautifulSoup
 * Pandas
+* Matplotlib
+* Seaborn
 
 ## 📊 Data Collected
 
-The dataset contains:
+The final dataset contains:
 
 * Book Title
 * Price
@@ -26,24 +30,63 @@ The dataset contains:
 * Category
 * Product URL
 
-## ⚙️ How It Works
+The dataset contains **100 books** collected across multiple pages.
+
+## 🕷️ Web Scraping
+
+The scraper:
 
 1. Sends HTTP requests to the website.
-2. Parses the HTML using BeautifulSoup.
-3. Extracts book information from multiple pages.
-4. Visits individual book pages to retrieve categories.
-5. Cleans price and rating data.
-6. Stores the results in a Pandas DataFrame.
-7. Exports the final dataset as `books_dataset.csv`.
+2. Parses HTML using BeautifulSoup.
+3. Navigates through multiple pages.
+4. Extracts book details from each listing.
+5. Visits individual book pages to retrieve categories.
+6. Cleans price and rating values.
+7. Saves the final dataset as `books_dataset.csv`.
+
+## 📈 Exploratory Data Analysis
+
+The EDA explores:
+
+* Dataset structure and data types
+* Missing values
+* Duplicate records
+* Descriptive statistics
+* Book price distribution
+* Rating distribution
+* Number of books by category
+* Average price by category
+* Relationship between price and rating
+* Potential price outliers
+
+### Visualizations
+
+The project generates:
+
+* Price distribution
+* Rating distribution
+* Books by category
+* Average price by category
+* Price vs. rating
+
+All charts are saved in the `plots/` directory.
 
 ## 📁 Project Structure
 
 ```text
-web-scraping-project/
+web-scraping-books-dataset/
 │
 ├── scraper.py
+├── eda.py
 ├── books_dataset.csv
-└── README.md
+├── README.md
+│
+└── plots/
+    ├── price_distribution.png
+    ├── rating_distribution.png
+    ├── books_by_category.png
+    ├── average_price_by_category.png
+    └── price_vs_rating.png
 ```
 
 ## 🚀 How to Run
@@ -51,21 +94,42 @@ web-scraping-project/
 Install the required libraries:
 
 ```bash
-pip install requests beautifulsoup4 pandas
+pip install requests beautifulsoup4 pandas matplotlib seaborn
 ```
 
-Then run:
+### Run the scraper
 
 ```bash
 python scraper.py
 ```
 
-The scraped dataset will be saved as:
+This creates:
 
 ```text
 books_dataset.csv
 ```
 
-## 🎯 Purpose
+### Run the EDA
 
-This project was created to practice web scraping, HTML parsing, data cleaning, web navigation, and custom dataset creation using Python.
+```bash
+python eda.py
+```
+
+The analysis results are displayed in the terminal and the visualizations are saved inside the `plots/` folder.
+
+## 🎯 Project Purpose
+
+This project was created to practice:
+
+* Web scraping
+* HTML parsing
+* Web navigation
+* Data cleaning
+* Pandas
+* Exploratory Data Analysis
+* Data visualization
+* Dataset creation
+
+## 📚 Data Source
+
+The project uses [Books to Scrape](https://books.toscrape.com/), a website designed for practicing web scraping.
